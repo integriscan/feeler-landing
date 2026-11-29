@@ -92,7 +92,7 @@
   <div class="grow"></div>
 
   <div class="bottom">
-    <div class="bubble">……나만 끝까지 기다렸잖아요.</div><br>
+    <div class="bubble">2주 전에 게임 좋아한다고 했잖아</div><br>
     <div class="voice"><i><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></i><b id="wave"></b>0:05</div>
     <p class="who">하린 · AI 캐릭터</p>
     <h1>몇 주가 지나도,<br><em>나를 기억하는</em> 하린</h1>
@@ -139,10 +139,13 @@
   document.getElementById('wave').innerHTML = h.map(v => `<em style="height:${v}px"></em>`).join('');
 
   const qs = new URLSearchParams(location.search);
+  // ch는 'meta-a'처럼 '채널-안' 형태도 받는다. 앞부분(채널)으로 설문 A-1을 채우고, 연락처 source에는 전체를 남긴다.
   const CH = { x: 'X(트위터)', dc: '디시인사이드', et: '에브리타임', meta: '스레드·인스타그램', ig: '스레드·인스타그램' };
-  const ch = (qs.get('ch') || '').toLowerCase();
+  const ch = (qs.get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20);
+  const base = ch.split('-')[0];
+  const known = Object.prototype.hasOwnProperty.call(CH, base);
   const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfOHMf0OIpitnzPhLal0OWthZ7Zy3aNLv9MTkIc2merU7T8AQ/viewform';
-  document.getElementById('survey').href = CH[ch] ? FORM + '?usp=pp_url&entry.1681613679=' + encodeURIComponent(CH[ch]) : FORM;
+  document.getElementById('survey').href = CH[base] ? FORM + '?usp=pp_url&entry.1681613679=' + encodeURIComponent(CH[base]) : FORM;
 
   // 측정: 무작위 방문자 ID만 쓴다(개인정보 없음). Supabase landing_events에 쓰기만 한다.
   const SB_URL = 'https://hcsoctvuzjwgvxfcrwtb.supabase.co';
@@ -200,7 +203,7 @@
     if (!consent.checked) { err.textContent = '개인정보 수집·이용에 동의해 주세요'; return; }
     form.classList.add('busy'); err.textContent = '';
     try {
-      const source = 'feeler.kr/harin' + (CH[ch] ? '?ch=' + ch : '') + '#' + os;
+      const source = 'feeler.kr/harin' + (known ? '?ch=' + ch : '') + '#' + os;
       const r = await fetch(SB_URL + '/rest/v1/feeler_prereg', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ contact, ad: null, source, vid, ua: navigator.userAgent.slice(0, 200) }) });
       if (r.status === 201 || r.status === 409) {
         send('contact_submit', { os, props: { kind: contact.includes('@') ? 'email' : 'phone', dup: r.status === 409 } });
