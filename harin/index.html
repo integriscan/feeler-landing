@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feeler - 하린과 둘만의 이야기</title>
-<meta name="description" content="몇 주가 지나도 나를 기억하는 1:1 캐릭터 채팅 Feeler. 12월 출시 예정, 지금 연락처 남기면 크레딧 1만 원.">
+<meta name="description" content="몇 주가 지나도 나를 기억하는 1:1 캐릭터 채팅 Feeler. 출시 예정.">
 <meta property="og:title" content="Feeler - 몇 주가 지나도 나를 기억하는 하린">
-<meta property="og:description" content="1:1 캐릭터 채팅 Feeler, 12월 출시 예정. 연락처 남기면 크레딧 1만 원 + 파운더 1기 + 케이크·커피 추첨">
+<meta property="og:description" content="몇 주가 지나도 나를 기억하는 1:1 캐릭터 채팅 Feeler, 출시 예정.">
 <meta property="og:image" content="https://feeler.kr/harin/og.jpg">
 <meta property="og:url" content="https://feeler.kr/harin/">
 <meta name="twitter:card" content="summary_large_image">
@@ -97,9 +97,8 @@
     <p class="who">하린 · AI 캐릭터</p>
     <h1>몇 주가 지나도,<br><em>나를 기억하는</em> 하린</h1>
     <p class="lead">캐릭터 한 명과 나, 둘만의 이야기를 오래 이어 가는 1:1 캐릭터 채팅</p>
-    <p class="perk">💎 지금 연락처 남기면 크레딧 1만 원 + 혜택 2가지</p>
     <button class="cta" id="dl" type="button">다운로드 받기</button>
-    <p class="fine">12월 출시 예정 · 인물은 AI로 만든 가상 인물입니다</p>
+    <p class="fine">인물은 AI로 만든 가상 인물입니다</p>
   </div>
 
   <div class="dim" id="dim"></div>
@@ -107,7 +106,7 @@
     <button class="x" id="close" type="button" aria-label="닫기">✕</button>
 
     <section id="step1">
-      <span class="pill" id="ospill">12월 출시 예정</span>
+      <span class="pill" id="ospill">출시 예정</span>
       <h2 id="s1t">아직 출시 전이에요!<br>연락처 남겨 주시면 출시 날 바로 알려 드릴게요</h2>
       <p class="sub">지금 남겨 주신 분 전원에게 드려요 (출시 시 지급)</p>
       <ul class="gifts">
@@ -177,7 +176,7 @@
   const done = () => { try { return localStorage.getItem(KEY) === '1'; } catch (_) { return false; } };
   const open = (which) => {
     if (which) os = which;
-    pill.textContent = (os === 'android' ? 'Android' : 'iOS') + ' · 12월 출시 예정';
+    pill.textContent = (os === 'android' ? 'Android' : 'iOS') + ' 출시 예정';
     step1.hidden = done(); step2.hidden = !done();
     app.classList.add('open');
   };
