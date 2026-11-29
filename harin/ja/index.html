@@ -92,14 +92,13 @@
   <div class="grow"></div>
 
   <div class="bottom">
-    <div class="bubble">……私だけ最後まで待ってたんですよ。</div><br>
+    <div class="bubble">2週間前、ゲーム好きって言ってたじゃん</div><br>
     <div class="voice"><i><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></i><b id="wave"></b>0:05</div>
     <p class="who">ハリン · AIキャラクター</p>
     <h1>何週間たっても、<br><em>あなたを覚えている</em>ハリン</h1>
     <p class="lead">キャラクター1人とあなた、2人だけの物語を長く続けていく1:1キャラクターチャット</p>
-    <p class="perk">💎 今メールアドレスを登録すると、クレジット＋ファウンダー特典</p>
     <button class="cta" id="dl" type="button">ダウンロード</button>
-    <p class="fine">近日公開 · 人物はAIで作った架空の人物です</p>
+    <p class="fine">人物はAIで作った架空の人物です</p>
   </div>
 
   <div class="dim" id="dim"></div>
@@ -107,7 +106,7 @@
     <button class="x" id="close" type="button" aria-label="閉じる">✕</button>
 
     <section id="step1">
-      <span class="pill" id="ospill">近日公開</span>
+      <span class="pill" id="ospill">リリース予定</span>
       <h2 id="s1t">まだリリース前です！<br>メールアドレスを登録すると、リリース日にすぐお知らせします</h2>
       <p class="sub">今登録した方全員にお贈りします（リリース時に付与）</p>
       <ul class="gifts">
@@ -139,9 +138,12 @@
 
   const qs = new URLSearchParams(location.search);
   const CH = { meta: 'Instagram', ig: 'Instagram' };
-  const ch = (qs.get('ch') || '').toLowerCase();
+  // ch는 'meta-ja-m62'처럼 '채널-안' 형태도 받는다(앞부분으로 설문 미리 채우기, 연락처 source에는 전체).
+  const ch = (qs.get('ch') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20);
+  const base = ch.split('-')[0];
+  const known = Object.prototype.hasOwnProperty.call(CH, base);
   const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe_7WTXE9f2g2lyy7BKi4-GVOd8qEUVBR0U4HOHVtSIKihNcg/viewform';
-  document.getElementById('survey').href = CH[ch] ? FORM + '?usp=pp_url&entry.1681613679=' + encodeURIComponent(CH[ch]) : FORM;
+  document.getElementById('survey').href = CH[base] ? FORM + '?usp=pp_url&entry.1681613679=' + encodeURIComponent(CH[base]) : FORM;
 
   // 측정: 무작위 방문자 ID만 쓴다(개인정보 없음). Supabase landing_events에 쓰기만 한다.
   const SB_URL = 'https://hcsoctvuzjwgvxfcrwtb.supabase.co';
@@ -173,7 +175,7 @@
   const done = () => { try { return localStorage.getItem(KEY) === '1'; } catch (_) { return false; } };
   const open = (which) => {
     if (which) os = which;
-    pill.textContent = (os === 'android' ? 'Android' : 'iOS') + ' · 近日公開';
+    pill.textContent = (os === 'android' ? 'Android' : 'iOS') + ' リリース予定';
     step1.hidden = done(); step2.hidden = !done();
     app.classList.add('open');
   };
@@ -199,7 +201,7 @@
     if (!consent.checked) { err.textContent = 'プライバシーへの同意にチェックしてください'; return; }
     form.classList.add('busy'); err.textContent = '';
     try {
-      const source = 'feeler.kr/harin/ja' + (CH[ch] ? '?ch=' + ch : '') + '#' + os;
+      const source = 'feeler.kr/harin/ja' + (known ? '?ch=' + ch : '') + '#' + os;
       const r = await fetch(SB_URL + '/rest/v1/feeler_prereg', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ contact, ad: null, source, vid, ua: navigator.userAgent.slice(0, 200) }) });
       if (r.status === 201 || r.status === 409) {
         send('contact_submit', { os, props: { kind: 'email', dup: r.status === 409 } });
